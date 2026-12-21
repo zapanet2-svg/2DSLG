@@ -137,7 +137,20 @@
       </div>
     </footer>
   </div>
-
-  <script src="./game.js"></script>
+<script>
+  window.addEventListener('error', (e) => {
+    const d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:8px;z-index:9999;background:#300;color:#fff;padding:12px;font-size:12px;white-space:pre-wrap;overflow:auto;border:2px solid #f66;border-radius:8px;';
+    d.textContent = 'JS Error:\n' + e.message + '\n' + e.filename + ':' + e.lineno;
+    document.body.appendChild(d);
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    const d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:8px;z-index:9999;background:#300;color:#fff;padding:12px;font-size:12px;white-space:pre-wrap;overflow:auto;border:2px solid #f66;border-radius:8px;';
+    d.textContent = 'Promise Error:\n' + (e.reason && (e.reason.stack || e.reason.message) || e.reason);
+    document.body.appendChild(d);
+  });
+</script>
+  <script src="./game.js?v=2"></script>
 </body>
 </html>
